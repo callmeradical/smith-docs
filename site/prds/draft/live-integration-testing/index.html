@@ -1,0 +1,3144 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Smith distributed autonomous orchestration documentation">
+      
+      
+      
+        <link rel="canonical" href="https://callmeradical.github.io/smith/prds/draft/live-integration-testing/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.33">
+    
+    
+      
+        <title>Live Integration Testing Harness - Smith Docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.53a7feaf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Manrope:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Manrope";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/sidecar-smith.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#prd-live-integration-testing-harness" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Smith Docs" class="md-header__button md-logo" aria-label="Smith Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Smith Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Live Integration Testing Harness
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/callmeradical/smith" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../.." class="md-tabs__link">
+          
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../user-guide/smithctl-installation-and-usage/" class="md-tabs__link">
+          
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ops/production-aws-ha/" class="md-tabs__link">
+          
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../security/security-overview/" class="md-tabs__link">
+          
+  
+  Security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architecture/system-overview/" class="md-tabs__link">
+          
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../developer-guide/loop-ingress-and-cli/" class="md-tabs__link">
+          
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../user-guide/contributing/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Smith Docs" class="md-nav__button md-logo" aria-label="Smith Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    Smith Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/callmeradical/smith" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/project-onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Onboarding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/smithfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/guardrails-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/platform-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/make-local-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (Local)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/smithctl-installation-and-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smith CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/prd-authoring-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PRD Authoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/tasks-and-kanban/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and Kanban
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/graphify-for-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Graphs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/settings-api-and-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console and Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/feature-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/loop-environment-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/local-dev-make-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Dev Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/production-aws-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production AWS HA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/local-integration-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Integration Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/deployment-recommendations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Recommendations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/helm-upgrade-rollback-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm Upgrade and Rollback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/environment-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/smithfile-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/graphify-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphify Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/comment-poller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comment Poller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/backup-restore-dr-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup and DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/git-centric-workflows-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git-Centric Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ops/local-dev-secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secrets Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/security-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/audit-trail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Trail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supply Chain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../security/compliance-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/smithfile-data-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/graphify-data-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphify Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/document-storage-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/requirements-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/secret-reference-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secret Reference System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/technology-stack-and-thanks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technology Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/loop-ingress-and-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Ingress and CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/api-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/smithfile-spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/graphify-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphify Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/supergraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supergraph (Multi-Repo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/guardrails-smith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/context-engineering-smith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/prompt-build-smith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/agent-provider-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Provider Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/skill-volume-mounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Volume Mounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guide/test-harness-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adrs/0025-accepted-external-issue-provider-integration-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0025: Issue Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../user-guide/providers-vs-integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers vs Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../terms-of-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms of Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Background">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-we-got-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How We Got Here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-gap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Gap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-qtip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why qtip
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problem-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem Statement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-stories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Stories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementation Decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#module-1-qtip-multi-step-scenario-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 1: qtip Multi-Step Scenario Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-2-qtip-smithgithub-check-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 2: qtip Smith/GitHub Check Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-3-smith-loop-wait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 3: smith loop wait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-4-self-improvement-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 4: Self-Improvement Runner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-5-mise-task-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 5: Mise Task Surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-6-test-repository-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 6: Test Repository Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-7-scenario-definitions-initial-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module 7: Scenario Definitions (Initial Set)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#credential-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Credential Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Testing Decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-makes-a-good-test-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Makes a Good Test Here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-gets-tested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Gets Tested
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prior-art" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prior Art
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further Notes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Further Notes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-dogfooding-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Dogfooding Loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relationship-to-existing-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to Existing Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qtip-manifest-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        qtip Manifest Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incremental-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incremental Delivery
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="prd-live-integration-testing-harness">PRD: Live Integration Testing Harness<a class="headerlink" href="#prd-live-integration-testing-harness" title="Permanent link">&para;</a></h1>
+<h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
+<h3 id="how-we-got-here">How We Got Here<a class="headerlink" href="#how-we-got-here" title="Permanent link">&para;</a></h3>
+<p>Smith has grown into a complex system with 9 distinct interaction surfaces: CLI, REST API, SSE streaming, GitHub webhooks, GitHub labels/slash commands, MCP server, Kubernetes orchestration, etcd state, and document storage. A service blueprint exercise cataloged 5 end-user journeys through the system:</p>
+<ol>
+<li><strong>GitHub Issue to PR</strong> — A developer labels a GitHub issue; smith validates, plans, executes, and delivers a PR with side effects back to GitHub (labels, comments).</li>
+<li><strong>PRD Multi-Story to Consolidated PR</strong> — A PRD is decomposed into stories, each executed as an independent loop, then merged via a consolidation loop.</li>
+<li><strong>CLI PRD Generation</strong> — <code>smith --prd</code> generates a PRD via AI, ingests it, and triggers execution.</li>
+<li><strong>Task Management (td)</strong> — Developers manage work items that bind to loops through a task contract lifecycle.</li>
+<li><strong>MCP Tool Integration</strong> — AI agents interact with smith via the Model Context Protocol.</li>
+</ol>
+<p>Each journey passes through shared infrastructure: ingress parsing, guardrail evaluation (quotas, budgets, cooldowns), loop state machine (unresolved, running, synced, flatline, cancelled), Kubernetes job dispatch, replica execution, completion protocol (commit, push, PR creation), and side-effect application back to GitHub.</p>
+<h3 id="the-gap">The Gap<a class="headerlink" href="#the-gap" title="Permanent link">&para;</a></h3>
+<p>Existing e2e tests are <strong>hermetic simulations</strong>. They use <code>httptest.NewServer()</code> and pre-baked git fixture branches to verify internal logic. They never:</p>
+<ul>
+<li>Touch real GitHub (no webhooks, no PRs, no label mutations, no comments)</li>
+<li>Exercise the full webhook-to-execution-to-PR-to-side-effects chain</li>
+<li>Test guardrail rejection flows (quota exceeded, budget blown, cooldown active)</li>
+<li>Test multi-story PRD decomposition through consolidation</li>
+<li>Test slash commands (<code>/smith run</code>, <code>/smith preflight</code>, <code>/smith review</code>)</li>
+<li>Test operator overrides mid-flight (cancel, retry)</li>
+<li>Test SSE streaming correctness</li>
+<li>Test the MCP tool surface</li>
+<li>Test the CLI-to-API orchestration path</li>
+</ul>
+<p>The core happy path of loop execution is well-tested internally. What is missing is the <strong>user-facing integration seams</strong> — the round trips where smith talks to real external systems, applies real side effects, and produces real artifacts. These are exactly the paths where bugs are invisible until a user hits them.</p>
+<h3 id="why-qtip">Why qtip<a class="headerlink" href="#why-qtip" title="Permanent link">&para;</a></h3>
+<p>qtip already exists as a scenario evaluation platform designed for exactly this purpose. It decouples test definitions from application code using the "Oracle Pattern" — scenarios live in a separate, read-only repository that agents cannot modify, creating an immutable validation moat. Smith already has a <code>qtip-manifest.json</code> declaring its capabilities, interfaces, and environment.</p>
+<p>However, qtip currently supports only <strong>single-interaction scenarios</strong> (one request or command per scenario, multiple checks against that evidence). The integration test journeys require <strong>multi-step workflows</strong>: reset repo state, trigger a loop, wait for completion, assert on loop state, assert on GitHub artifacts, clean up. This PRD defines the extensions needed to qtip and smith to support these workflows.</p>
+<hr />
+<h2 id="problem-statement">Problem Statement<a class="headerlink" href="#problem-statement" title="Permanent link">&para;</a></h2>
+<p>Smith's end-to-end user journeys — from work ingress through execution to delivered artifacts — have no live integration test coverage. The system's correctness at its boundaries (GitHub webhooks, PR creation, label management, guardrail enforcement, multi-story consolidation) is verified only through mocked unit tests. There is no way to run a scenario that exercises the full chain against real infrastructure and assert on real outcomes.</p>
+<p>Additionally, smith has no mechanism to use its own capabilities to improve itself on a recurring basis — a natural dogfooding opportunity that would simultaneously validate the system and produce value.</p>
+<hr />
+<h2 id="solution">Solution<a class="headerlink" href="#solution" title="Permanent link">&para;</a></h2>
+<p>Build a live integration testing harness using qtip as the execution engine, a private GitHub repository (<code>callmeradical/smith-integration</code>) as the test fixture, and smith's own CLI/API as the interaction surface. Extend qtip to support multi-step scenario workflows. Add <code>smith loop wait</code> to the CLI. Define scenarios covering all 6 critical user journeys plus autonomous self-improvement loops that run daily against the smith codebase itself.</p>
+<p>The harness runs against the local smith environment (full local stack: etcd + smith-api + smith-core + replica), is triggered manually via mise tasks, and uses Doppler for secret management (<code>doppler run</code>).</p>
+<hr />
+<h2 id="user-stories">User Stories<a class="headerlink" href="#user-stories" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>As a smith developer, I want to run a scenario that exercises the full GitHub-issue-to-PR path against real infrastructure, so that I can verify the system works end-to-end before shipping changes.</p>
+</li>
+<li>
+<p>As a smith developer, I want to run a scenario that triggers guardrail rejection (quota, budget, cooldown) and asserts that the correct GitHub comment is posted with the rejection reason, so that I can verify policy enforcement works correctly.</p>
+</li>
+<li>
+<p>As a smith developer, I want to run a multi-story PRD scenario that decomposes into N stories, executes each independently, and consolidates the results into a single PR, so that I can verify the consolidation flow works.</p>
+</li>
+<li>
+<p>As a smith developer, I want to run a scenario that tests slash commands (<code>/smith run</code>, <code>/smith preflight</code>, <code>/smith review</code>) by simulating issue comment webhooks and asserting on lifecycle transitions, so that I can verify the interactive GitHub flow.</p>
+</li>
+<li>
+<p>As a smith developer, I want to run a scenario that creates a loop, then cancels it mid-flight via operator override, and asserts the loop reaches the cancelled state with correct audit trail, so that I can verify operator intervention works.</p>
+</li>
+<li>
+<p>As a smith developer, I want to run a scenario that retries a failed loop and asserts on attempt count and eventual success, so that I can verify the retry/reconciliation path.</p>
+</li>
+<li>
+<p>As a smith developer, I want to trigger all integration scenarios with a single mise command (<code>mise run integration:all</code>), so that I can validate the full system before a release.</p>
+</li>
+<li>
+<p>As a smith developer, I want to run a single named scenario in isolation (<code>mise run integration:scenario webhook-to-pr</code>), so that I can debug a specific journey without running the full suite.</p>
+</li>
+<li>
+<p>As a smith developer, I want <code>smith loop wait &lt;id&gt;</code> to block until the loop reaches a terminal state and return the final state with an appropriate exit code, so that scripts and the harness can orchestrate loops without manual polling.</p>
+</li>
+<li>
+<p>As a smith developer, I want <code>smith loop wait</code> to support a <code>--timeout</code> flag, so that I can fail fast if a loop hangs.</p>
+</li>
+<li>
+<p>As a smith developer, I want each scenario to reset the test repo to a known seed state before running, so that scenarios are idempotent and order-independent.</p>
+</li>
+<li>
+<p>As a smith developer, I want each scenario to clean up its branches and PRs after assertion, so that the test repo does not accumulate garbage.</p>
+</li>
+<li>
+<p>As a smith developer, I want qtip to support multi-step scenarios where each step has its own interaction (CLI command or API call) and checks, executed in order, so that I can model workflows, not just single requests.</p>
+</li>
+<li>
+<p>As a smith developer, I want qtip to support <code>setup</code> and <code>teardown</code> phases in scenarios that run before and after the main steps, so that I can manage repo state and cleanup declaratively.</p>
+</li>
+<li>
+<p>As a smith developer, I want qtip to support new check types (<code>loop_state</code>, <code>github_pr_exists</code>, <code>github_labels_match</code>, <code>github_comment_contains</code>), so that I can assert on smith-specific and GitHub-specific outcomes.</p>
+</li>
+<li>
+<p>As a smith developer, I want a daily self-improvement loop that targets the smith repository, creates a PR with improvements (test coverage, lint fixes, documentation), and enforces safety constraints (must pass CI, PR-only, human-reviewed), so that smith continuously improves itself.</p>
+</li>
+<li>
+<p>As a smith developer, I want self-improvement scenarios to define file-scope constraints (e.g., only <code>*_test.go</code> files may be changed), so that autonomous loops cannot accidentally modify production code when the scenario only authorizes test changes.</p>
+</li>
+<li>
+<p>As a smith developer, I want self-improvement PRs to be tagged with a <code>smith:self-improve</code> label, so that I can easily filter and review them.</p>
+</li>
+<li>
+<p>As a smith developer, I want the self-improvement runner to skip if there is already an open self-improvement PR awaiting review, so that it does not pile up unreviewed work.</p>
+</li>
+<li>
+<p>As a smith developer, I want all integration secrets (GitHub PAT, API tokens) managed via Doppler and injected at runtime via <code>doppler run</code>, so that secrets never appear in config files or environment scripts.</p>
+</li>
+<li>
+<p>As a smith developer, I want integration scenario results to produce a JSON report compatible with qtip's existing output format, so that I can integrate with existing tooling and CI artifact collection.</p>
+</li>
+<li>
+<p>As a smith developer, I want the harness to assert on SSE stream events (loop state transitions, audit entries) as part of multi-step scenarios, so that I can verify real-time streaming works correctly.</p>
+</li>
+<li>
+<p>As a smith developer, I want the harness to assert on cost reporting entries after loop execution, so that I can verify token spend is tracked correctly.</p>
+</li>
+<li>
+<p>As a smith developer, I want scenarios to declare which smith capabilities they exercise (matching <code>qtip-manifest.json</code> capabilities), so that qtip's resolver can filter scenarios to what the current environment supports.</p>
+</li>
+<li>
+<p>As a smith developer, I want the self-improvement runner to record what it did in a local log, so that I can review the history of autonomous improvements over time.</p>
+</li>
+<li>
+<p>As a smith developer, I want to be able to run the self-improvement loop on demand (<code>mise run integration:self-improve</code>), not just on the daily schedule, so that I can test the flow without waiting.</p>
+</li>
+</ol>
+<hr />
+<h2 id="implementation-decisions">Implementation Decisions<a class="headerlink" href="#implementation-decisions" title="Permanent link">&para;</a></h2>
+<h3 id="module-1-qtip-multi-step-scenario-support">Module 1: qtip Multi-Step Scenario Support<a class="headerlink" href="#module-1-qtip-multi-step-scenario-support" title="Permanent link">&para;</a></h3>
+<p>Extend qtip's scenario YAML schema to support an ordered <code>steps</code> array. Each step contains its own <code>interaction</code> and <code>checks</code> block. Steps execute sequentially; if any step's checks fail, the scenario fails and remaining steps are skipped (teardown still runs). Add <code>setup</code> and <code>teardown</code> arrays that follow the same structure but run unconditionally before/after the main steps.</p>
+<p>The extended schema:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SMITH-LOOP-001</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;GitHub</span><span class="nv"> </span><span class="s">issue</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">PR</span><span class="nv"> </span><span class="s">delivery&quot;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">applies_to</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">capabilities</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">github-ingress</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">loop-lifecycle</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">interfaces</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">cli</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">api</span><span class="p p-Indicator">]</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">setup</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">interaction</span><span class="p">:</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;smith-integration</span><span class="nv"> </span><span class="s">reset-branch</span><span class="nv"> </span><span class="s">--repo</span><span class="nv"> </span><span class="s">$TEST_REPO</span><span class="nv"> </span><span class="s">--branch</span><span class="nv"> </span><span class="s">main</span><span class="nv"> </span><span class="s">--seed</span><span class="nv"> </span><span class="s">scenarios/webhook-to-pr/seed&quot;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Create</span><span class="nv"> </span><span class="s">loop</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">GitHub</span><span class="nv"> </span><span class="s">issue&quot;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="nt">interaction</span><span class="p">:</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;smith</span><span class="nv"> </span><span class="s">loop</span><span class="nv"> </span><span class="s">create</span><span class="nv"> </span><span class="s">--title</span><span class="nv"> </span><span class="s">&#39;Test:</span><span class="nv"> </span><span class="s">fix</span><span class="nv"> </span><span class="s">handler&#39;</span><span class="nv"> </span><span class="s">--source-type</span><span class="nv"> </span><span class="s">github_issue</span><span class="nv"> </span><span class="s">--source-ref</span><span class="nv"> </span><span class="s">$TEST_REPO#1&quot;</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="nt">checks</span><span class="p">:</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">json_path</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$.loop_id</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="nt">exists</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_code</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">        </span><span class="nt">expected</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">      </span><span class="nt">loop_id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$.loop_id&quot;</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Wait</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">loop</span><span class="nv"> </span><span class="s">completion&quot;</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="nt">interaction</span><span class="p">:</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;smith</span><span class="nv"> </span><span class="s">loop</span><span class="nv"> </span><span class="s">wait</span><span class="nv"> </span><span class="s">$loop_id</span><span class="nv"> </span><span class="s">--timeout</span><span class="nv"> </span><span class="s">10m</span><span class="nv"> </span><span class="s">--output</span><span class="nv"> </span><span class="s">json&quot;</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">    </span><span class="nt">checks</span><span class="p">:</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">json_path</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$.state</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">        </span><span class="nt">expected</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;synced&quot;</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">status_code</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">        </span><span class="nt">expected</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Verify</span><span class="nv"> </span><span class="s">PR</span><span class="nv"> </span><span class="s">was</span><span class="nv"> </span><span class="s">created&quot;</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">    </span><span class="nt">interaction</span><span class="p">:</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;gh</span><span class="nv"> </span><span class="s">pr</span><span class="nv"> </span><span class="s">list</span><span class="nv"> </span><span class="s">--repo</span><span class="nv"> </span><span class="s">$TEST_REPO</span><span class="nv"> </span><span class="s">--json</span><span class="nv"> </span><span class="s">number,title,headRefName</span><span class="nv"> </span><span class="s">--state</span><span class="nv"> </span><span class="s">open&quot;</span>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">    </span><span class="nt">checks</span><span class="p">:</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">json_path</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">        </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;$[?(@.headRefName</span><span class="nv"> </span><span class="s">=~</span><span class="nv"> </span><span class="s">/smith-loop/)]&quot;</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">        </span><span class="nt">exists</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="nt">teardown</span><span class="p">:</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">interaction</span><span class="p">:</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cli</span>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;smith-integration</span><span class="nv"> </span><span class="s">cleanup</span><span class="nv"> </span><span class="s">--repo</span><span class="nv"> </span><span class="s">$TEST_REPO</span><span class="nv"> </span><span class="s">--prefix</span><span class="nv"> </span><span class="s">smith-loop&quot;</span>
+</span></code></pre></div>
+<p>Key design choices:
+- <strong>Step outputs</strong>: Steps can capture values from their evidence (via <code>outputs</code> map with JSONPath expressions) and make them available to subsequent steps as variable substitutions (<code>$loop_id</code>).
+- <strong>Setup/teardown are steps</strong>: Same schema, different lifecycle. Teardown always runs even on failure.
+- <strong>Backward compatible</strong>: Scenarios without <code>steps</code> continue to work as single-interaction scenarios (existing behavior).
+- <strong>Variable substitution</strong>: <code>$VAR</code> references are resolved from step outputs and environment variables. Environment variables take precedence for externally-configured values like <code>$TEST_REPO</code>.</p>
+<p>This requires changes to all four qtip crates:
+- <strong>qtip-catalog</strong>: Parse the extended schema (steps, setup, teardown, outputs).
+- <strong>qtip-resolver</strong>: No changes needed — resolution still operates on <code>applies_to</code>.
+- <strong>qtip-executor</strong>: New <code>execute_workflow</code> path that runs setup → steps (sequentially, with output capture) → teardown. The existing <code>execute_scenario</code> path remains for single-interaction scenarios.
+- <strong>qtip-cli</strong>: Detect scenario type (single vs. multi-step) and route to the correct executor path.</p>
+<h3 id="module-2-qtip-smithgithub-check-types">Module 2: qtip Smith/GitHub Check Types<a class="headerlink" href="#module-2-qtip-smithgithub-check-types" title="Permanent link">&para;</a></h3>
+<p>Add new check types to qtip-executor:</p>
+<table>
+<thead>
+<tr>
+<th>Check Type</th>
+<th>Evidence Source</th>
+<th>What It Asserts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loop_state</code></td>
+<td>CLI stdout (JSON)</td>
+<td>Loop reached expected state</td>
+</tr>
+<tr>
+<td><code>github_pr_exists</code></td>
+<td><code>gh pr list</code> stdout</td>
+<td>PR exists matching criteria</td>
+</tr>
+<tr>
+<td><code>github_labels_match</code></td>
+<td><code>gh issue view</code> stdout</td>
+<td>Issue has expected labels</td>
+</tr>
+<tr>
+<td><code>github_comment_contains</code></td>
+<td><code>gh issue view --comments</code> stdout</td>
+<td>Comment matching pattern exists</td>
+</tr>
+</tbody>
+</table>
+<p>These are syntactic sugar over <code>json_path</code> and <code>stdout</code> checks, but they make scenarios readable and intention-clear. They are evaluated against CLI command evidence — no direct GitHub API calls from qtip itself. The scenario author writes the <code>gh</code> CLI command in the interaction; the check type provides structured assertion.</p>
+<h3 id="module-3-smith-loop-wait">Module 3: <code>smith loop wait</code><a class="headerlink" href="#module-3-smith-loop-wait" title="Permanent link">&para;</a></h3>
+<p>Add a <code>wait</code> subcommand to the smith control CLI's loop resource:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>smith loop wait &lt;loop-id&gt; [--timeout &lt;duration&gt;] [--interval &lt;duration&gt;] [--output json|text]
+</span></code></pre></div>
+<p>Behavior:
+- Polls <code>GET /v1/loops/{id}</code> at the configured interval (default: 5s).
+- Returns when loop state is terminal (<code>synced</code>, <code>flatline</code>, <code>cancelled</code>).
+- On timeout: exits with code 124 (matching standard <code>timeout</code> command convention).
+- On success (synced): exits with code 0.
+- On failure (flatline): exits with code 1.
+- On cancelled: exits with code 2.
+- JSON output mode returns the full loop response on exit.</p>
+<p>This lives in the existing control CLI route catalog system. The <code>wait</code> command is a new verb on the <code>loop</code> resource, implemented as a client-side polling loop using the existing API client.</p>
+<h3 id="module-4-self-improvement-runner">Module 4: Self-Improvement Runner<a class="headerlink" href="#module-4-self-improvement-runner" title="Permanent link">&para;</a></h3>
+<p>A new command surface in smith:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>smith integration self-improve [--dry-run] [--scenario &lt;name&gt;]
+</span></code></pre></div>
+<p>And a corresponding mise task:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>mise run integration:self-improve
+</span></code></pre></div>
+<p>The runner:
+1. Checks for existing open <code>smith:self-improve</code> PRs. If any are awaiting review, skips with a message.
+2. Selects the next improvement scenario from a rotation (round-robin through available self-improvement scenarios, tracking last-run in a local state file at <code>~/.smith/self-improve-state.json</code>).
+3. Runs the scenario via qtip against the smith repo.
+4. If the loop produces a PR, applies the <code>smith:self-improve</code> label.
+5. Logs the run to <code>~/.smith/self-improve-history.log</code>.</p>
+<p>Safety constraints enforced by the scenario definitions:
+- <code>target_repo</code> must be the smith repo (or a fork).
+- <code>file_scope</code> restricts which files the loop may modify (e.g., <code>**/*_test.go</code>, <code>docs/**</code>).
+- <code>pr_required: true</code> — loops must create PRs, never push to main.
+- <code>ci_must_pass: true</code> — the scenario asserts the PR passes CI before marking success.
+- All PRs require human review before merge.</p>
+<p>Daily scheduling is handled outside smith — a cron job or launchd plist that runs <code>doppler run -- mise run integration:self-improve</code>. The PRD defines the runner; the scheduling mechanism is a local system concern.</p>
+<h3 id="module-5-mise-task-surface">Module 5: Mise Task Surface<a class="headerlink" href="#module-5-mise-task-surface" title="Permanent link">&para;</a></h3>
+<p>New tasks in <code>mise.toml</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>integration:scenario    # Run a single named scenario
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>integration:all         # Run all integration scenarios
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>integration:self-improve # Run the self-improvement loop
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>integration:status      # Show last run results and open self-improvement PRs
+</span></code></pre></div>
+<p>All wrapped with <code>doppler run</code> for secret injection. The tasks invoke qtip with the smith manifest and scenarios from the test repo.</p>
+<h3 id="module-6-test-repository-structure">Module 6: Test Repository Structure<a class="headerlink" href="#module-6-test-repository-structure" title="Permanent link">&para;</a></h3>
+<p>Private repository <code>callmeradical/smith-integration</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>scenarios/
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  webhook-to-pr/
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    scenario.yaml           # Journey 1: issue -&gt; loop -&gt; PR
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    seed/                   # Files to seed in test repo branch
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  guardrail-rejection/
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    scenario.yaml           # Journey 2: trigger rejection, assert comment
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>  prd-multi-story/
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    scenario.yaml           # Journey 3: PRD -&gt; N stories -&gt; consolidation
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>  slash-commands/
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    scenario.yaml           # Journey 4: /smith run, /smith preflight
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>  operator-override/
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    scenario.yaml           # Journey 5: cancel/retry mid-flight
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>  self-improvement/
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    improve-test-coverage.yaml
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    fix-lint-warnings.yaml
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    add-missing-docs.yaml
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    improve-error-messages.yaml
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>README.md
+</span></code></pre></div>
+<p>The repo also contains a <code>seed/</code> directory with baseline files for scenarios that need a known starting state. Each scenario's setup phase resets the repo to this state.</p>
+<h3 id="module-7-scenario-definitions-initial-set">Module 7: Scenario Definitions (Initial Set)<a class="headerlink" href="#module-7-scenario-definitions-initial-set" title="Permanent link">&para;</a></h3>
+<p><strong>Scenario 1: webhook-to-pr</strong> — Create a loop via CLI simulating a GitHub issue source. Wait for completion. Assert: loop state is synced, PR was created on the test repo, expected files exist on the branch.</p>
+<p><strong>Scenario 2: guardrail-rejection</strong> — Configure a workspace policy with a 0/hour quota. Attempt to create a loop. Assert: loop was not created (or was rejected), appropriate error/audit entry exists.</p>
+<p><strong>Scenario 3: prd-multi-story</strong> — Submit a 3-story PRD via the documents API. Wait for all story loops to complete. Assert: consolidation readiness transitions correctly, consolidation loop is created, final merged PR exists.</p>
+<p><strong>Scenario 4: slash-commands</strong> — Create a loop in review state. Simulate <code>/smith preflight</code> via API. Assert: lifecycle labels transition correctly. Simulate <code>/smith run</code>. Assert: loop transitions to running, eventually to synced.</p>
+<p><strong>Scenario 5: operator-override</strong> — Create a loop. Wait for it to reach running state. Cancel it via <code>POST /v1/control/override</code>. Assert: loop reaches cancelled state, audit log records the override.</p>
+<p><strong>Scenario 6: self-improvement</strong> — Target the smith repo. Create a loop with a task like "add unit tests for completion/protocol.go compensation path". Wait for completion. Assert: PR was created, only test files were modified, CI passes on the PR.</p>
+<h3 id="credential-flow">Credential Flow<a class="headerlink" href="#credential-flow" title="Permanent link">&para;</a></h3>
+<p>All secrets are stored in Doppler. The mise tasks invoke <code>doppler run</code> which injects:
+- <code>SMITH_GIT_PAT</code> — GitHub PAT with repo scope on both <code>smith-integration</code> and <code>smith</code>
+- <code>SMITH_API_TOKEN</code> — Auth token for the local smith-api
+- Any other secrets needed by the local stack</p>
+<p>The PAT is used by:
+- The smith replica for git clone/push operations
+- The <code>gh</code> CLI for PR/issue assertions in qtip check steps
+- The repo state manager for branch reset/cleanup</p>
+<h3 id="environment-assumptions">Environment Assumptions<a class="headerlink" href="#environment-assumptions" title="Permanent link">&para;</a></h3>
+<p>The harness assumes a running local smith stack:
+- etcd on <code>localhost:2379</code>
+- smith-api on <code>localhost:8080</code>
+- smith-core running and able to dispatch K8s jobs (or local replica execution)
+- <code>smith</code>, <code>gh</code>, <code>git</code>, <code>qtip</code> binaries on PATH
+- Doppler CLI configured with the smith project</p>
+<hr />
+<h2 id="testing-decisions">Testing Decisions<a class="headerlink" href="#testing-decisions" title="Permanent link">&para;</a></h2>
+<h3 id="what-makes-a-good-test-here">What Makes a Good Test Here<a class="headerlink" href="#what-makes-a-good-test-here" title="Permanent link">&para;</a></h3>
+<p>Integration scenarios test <strong>external behavior at system boundaries</strong>: work goes in via a documented interface, artifacts come out at another boundary, and the scenario asserts on those artifacts. Scenarios should never assert on internal state (etcd keys, in-memory caches). They assert on what a user would see: loop states via the API, PRs on GitHub, comments on issues, labels on issues, cost in reports.</p>
+<h3 id="what-gets-tested">What Gets Tested<a class="headerlink" href="#what-gets-tested" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>qtip multi-step executor</strong>: Unit tests for step sequencing, output capture/substitution, setup/teardown lifecycle, failure short-circuiting. The existing qtip test patterns (Rust unit tests per crate) apply directly.</li>
+<li><strong>qtip new check types</strong>: Unit tests for each new check type against mock evidence. Follows the existing check evaluation test pattern in qtip-executor.</li>
+<li><strong><code>smith loop wait</code></strong>: Unit test for the polling loop (mock API client returning state sequences). Integration test that creates a real loop on the local stack, waits, and asserts final state.</li>
+<li><strong>Repo state manager</strong> (setup/teardown steps): Tested implicitly by running any scenario — if setup/teardown fails, the scenario fails.</li>
+<li><strong>Self-improvement runner</strong>: Unit test for the skip-if-open-PR logic and rotation selection. The actual self-improvement scenarios are their own integration tests.</li>
+</ul>
+<h3 id="prior-art">Prior Art<a class="headerlink" href="#prior-art" title="Permanent link">&para;</a></h3>
+<ul>
+<li>qtip crate tests: <code>/Users/lars/Dev/qtip/crates/qtip-executor/src/lib.rs</code> (check evaluation tests)</li>
+<li>smith e2e tests: <code>/Users/lars/Dev/smith/internal/source/e2e/</code> (httptest-based workflow tests)</li>
+<li>smith verification harness: <code>/Users/lars/Dev/smith/internal/source/verification/harness.go</code> (outcome assertions)</li>
+</ul>
+<hr />
+<h2 id="out-of-scope">Out of Scope<a class="headerlink" href="#out-of-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Running in GitHub Actions or CI</strong> — This harness runs against the local environment only. CI integration is a future concern.</li>
+<li><strong>GitHub App authentication for the test repo</strong> — PAT via Doppler is sufficient. GitHub App installation on the test repo is not needed.</li>
+<li><strong>Performance/load testing</strong> — This harness validates correctness, not throughput.</li>
+<li><strong>Chaos engineering</strong> — Fault injection and resilience testing are separate concerns.</li>
+<li><strong>Web UI testing</strong> — Smith has no web UI; all interaction is API/CLI/GitHub.</li>
+<li><strong>Multi-tenant isolation testing</strong> — Single-user local environment only.</li>
+<li><strong>Backward compatibility / upgrade path testing</strong> — Out of scope for this PRD.</li>
+<li><strong>Real GitHub webhook delivery</strong> — Scenarios simulate webhook payloads via the API, not actual GitHub-to-smith webhook delivery. Testing real webhook delivery requires a publicly routable endpoint, which is out of scope for local testing.</li>
+</ul>
+<hr />
+<h2 id="further-notes">Further Notes<a class="headerlink" href="#further-notes" title="Permanent link">&para;</a></h2>
+<h3 id="the-dogfooding-loop">The Dogfooding Loop<a class="headerlink" href="#the-dogfooding-loop" title="Permanent link">&para;</a></h3>
+<p>The self-improvement scenarios create a virtuous cycle: smith runs loops to improve itself, those loops exercise the full system, and the resulting PRs both improve smith and validate that the system works. If a self-improvement loop fails, that failure is itself a signal about system health.</p>
+<p>Over time, the set of self-improvement scenarios should grow organically. As smith gains capabilities, new scenarios can target those capabilities for autonomous improvement.</p>
+<h3 id="relationship-to-existing-tests">Relationship to Existing Tests<a class="headerlink" href="#relationship-to-existing-tests" title="Permanent link">&para;</a></h3>
+<p>This harness complements, not replaces, the existing test infrastructure:
+- <strong>Unit tests</strong> (<code>mise run test:unit</code>) verify internal logic.
+- <strong>Hermetic e2e tests</strong> (<code>mise run test:e2e:*</code>) verify integration between internal components with mocked externals.
+- <strong>Acceptance tests</strong> (<code>mise run test:acceptance</code>) verify behavior contracts via BDD.
+- <strong>Live integration tests</strong> (this PRD) verify the full system against real infrastructure.
+- <strong>Self-improvement loops</strong> (this PRD) continuously validate and improve the system.</p>
+<h3 id="qtip-manifest-updates">qtip Manifest Updates<a class="headerlink" href="#qtip-manifest-updates" title="Permanent link">&para;</a></h3>
+<p>The smith <code>qtip-manifest.json</code> should be updated to reflect the new scenario repository (<code>callmeradical/smith-integration</code> instead of <code>callmeradical/scenarios</code>) or both should be supported. The capabilities and interfaces declarations are already comprehensive.</p>
+<h3 id="incremental-delivery">Incremental Delivery<a class="headerlink" href="#incremental-delivery" title="Permanent link">&para;</a></h3>
+<p>This PRD can be delivered incrementally:
+1. <code>smith loop wait</code> (unblocks everything else)
+2. qtip multi-step scenario support (the core engine extension)
+3. Test repo + first scenario (webhook-to-pr)
+4. Remaining 5 scenarios
+5. Self-improvement runner + daily schedule
+6. Mise task surface</p>
+<p>Each increment is independently valuable and testable.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.code.copy","content.code.select","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight"],"search":"../../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.63456bd9.min.js"></script>
+      
+        <script src="../../../javascripts/sidecar-smith.js"></script>
+      
+    
+  </body>
+</html>

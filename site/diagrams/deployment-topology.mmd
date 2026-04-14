@@ -1,0 +1,41 @@
+C4Component
+    title Smith Deployment Topology
+
+    Container_Boundary(api_boundary, "API Layer") {
+        Component(smith_api, "smith-api", "Go binary", "HTTP API gateway, webhook handler,<br/>project store, loop ingress,<br/>GitHub App integration")
+    }
+
+    Container_Boundary(control_boundary, "Control Plane") {
+        Component(smith_core, "smith-core", "Go binary", "Loop orchestrator, etcd watcher,<br/>per-loop lock acquisition,<br/>Kubernetes Job dispatch")
+        Component(smith_daemon, "smith-daemon", "Go binary", "Background controller,<br/>retention cleanup,<br/>policy reload, pruning")
+    }
+
+    Container_Boundary(worker_boundary, "Worker Pods") {
+        Component(smith_replica, "smith-replica", "Go binary (K8s Job)", "Ephemeral worker, repo clone,<br/>graphify execution, agent runtime,<br/>implementation iterations,<br/>validation and commit")
+    }
+
+    Container_Boundary(data_boundary, "Data Substrate") {
+        ComponentDb(etcd, "etcd v3", "KV store", "State machine, loop locks,<br/>journal entries,<br/>task contracts")
+        ComponentDb(postgres, "PostgreSQL", "RDBMS", "Document metadata,<br/>issue metadata,<br/>operator settings")
+        ComponentDb(garage, "Garage S3", "Object store", "Document blobs,<br/>graph blobs (graph.json),<br/>backup archives,<br/>WIP bundles")
+    }
+
+    Container_Boundary(external_boundary, "External Services") {
+        Component(github, "GitHub", "SaaS", "Webhooks (push, issue),<br/>App auth (JWT + installation tokens),<br/>issue lifecycle,<br/>code push (completion protocol)")
+    }
+
+    Rel(smith_api, etcd, "read/write state, journal, anomalies")
+    Rel(smith_api, postgres, "read/write documents, projects, providers")
+    Rel(smith_api, garage, "store/fetch document blobs")
+    Rel(smith_api, github, "webhook receive, App token exchange,<br/>file contents, issue creation")
+
+    Rel(smith_core, etcd, "watch UNRESOLVED loops, acquire locks")
+    Rel(smith_core, smith_replica, "schedule K8s Jobs")
+
+    Rel(smith_daemon, etcd, "scan loop age, prune old records")
+    Rel(smith_daemon, garage, "delete expired blobs")
+    Rel(smith_daemon, postgres, "clean up stale metadata")
+
+    Rel(smith_replica, etcd, "read anomaly, write state transitions, append journal")
+    Rel(smith_replica, garage, "fetch cached graph, store artifacts/bundles")
+    Rel(smith_replica, github, "clone repo, push commits, create PRs")

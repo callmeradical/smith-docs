@@ -1,0 +1,25 @@
+# smith-docs developer tooling configuration.
+# Run `mise run` to see available tasks.
+
+[tools]
+node = "22"
+
+[tasks."docs:check"]
+description = "Run docs validation and build checks"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+mise exec -- node ./scripts/docs/validate-lifecycle-docs.mjs
+if command -v docker >/dev/null 2>&1; then
+  echo "Running source docs build validation"
+  ./scripts/docs/docs-container.sh . build >/tmp/smith-docs-build.log
+  echo "Running public docs build validation"
+  mise exec -- node ./scripts/docs/build-public-site.mjs >/tmp/smith-public-docs-build.log
+else
+  echo "docs container steps skipped: docker not available"
+fi
+"""
+
+[tasks."docs:image-build"]
+description = "Build docs tool container image"
+run = 'docker build -f infra/docker/docs.Dockerfile -t "smith-docs:local" .'

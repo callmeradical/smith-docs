@@ -1,0 +1,34 @@
+sequenceDiagram
+    participant User
+    participant GitHubApp as GitHub App
+    participant API as smith-api
+    participant GitHubAPI as GitHub API
+    participant ProjectStore
+
+    User->>GitHubApp: attach repo (full_name)
+    GitHubApp->>API: POST /v1/integrations/github-app/repositories/attach
+    API->>API: Verify installation connected, repo in scope
+
+    API->>GitHubAPI: GET /repos/{owner}/{repo}/contents/Smithfile
+
+    alt Smithfile found
+        API->>API: Parse YAML (smithfile.ReadFromRepo)
+        API->>API: Validate (version, fields)
+        alt validation errors
+            API->>User: 422 smithfile_invalid
+        else valid Smithfile
+            API->>API: Derive project ID (proj-<hash> via identity.ProjectIDFromRepo)
+            API->>API: Merge Smithfile into Project (smithfile.Merge)
+            Note over API: runtime_image, provider_profile,<br/>max_iterations, lifecycle_scripts,<br/>env, dispositions, guardrails
+            API->>ProjectStore: Upsert project (projectUpsertFn)
+            API->>GitHubAPI: GET /repos/{owner}/{repo}/contents/GUARDRAILS.md
+            alt no guardrails in Smithfile AND no GUARDRAILS.md
+                API->>GitHubAPI: POST /repos/{owner}/{repo}/issues<br/>"smith: guardrails missing -- loops will be blocked"
+            end
+            API->>API: Mark repository as attached
+            API->>User: 200 {repository, project}
+        end
+    else no Smithfile
+        API->>GitHubAPI: POST /repos/{owner}/{repo}/issues<br/>"smith: Smithfile required for integration"
+        API->>User: 422 smithfile_required
+    end

@@ -1,0 +1,247 @@
+classDiagram
+    class Project {
+        +String ID
+        +String Name
+        +String RepoURL
+        +ProjectRepoBinding[] RepoBindings
+        +String ActiveRepoFullName
+        +String ProviderProfileID
+        +String GitHubUser
+        +String TargetNamespace
+        +String GitHubAppID
+        +String GitHubInstallationID
+        +String GitHubAppSecretRef
+        +Int MaxIterations
+        +String RuntimeImage
+        +String RuntimePullPolicy
+        +String SkillsImage
+        +String SkillsPullPolicy
+        +Map~String,String~ RuntimeEnv
+        +Map~String,String~ LifecycleScripts
+        +Map~String,DispositionProfile~ DispositionProfiles
+        +Map~String,Bool~ SmithfileOverrides
+        +String SmithfileSHA
+        +String WorkflowStatus
+        +String UpdatedAt
+        +String LastActionAt
+    }
+
+    class ProjectRepoBinding {
+        +Int64 RepoID
+        +String RepoFullName
+        +String RepoURL
+        +Bool IsActive
+    }
+
+    class DispositionProfile {
+        +String[] DiagnoseCommands
+        +String[] ImplementCommands
+        +String[] ValidateCommands
+        +String[] HandoffCommands
+        +String[] DiagnosePrompts
+        +String[] ImplementPrompts
+        +String[] ValidatePrompts
+        +String[] HandoffPrompts
+    }
+
+    class Smithfile {
+        +Int Version
+        +RuntimeConfig Runtime
+        +ProviderConfig Provider
+        +Int MaxIterations
+        +Map~String,String~ Env
+        +Map~String,String~ Lifecycle
+        +Map~String,DispositionConfig~ Dispositions
+        +String BuildInstructions
+        +String Guardrails
+    }
+
+    class ProviderProfile {
+        +String ID
+        +String Name
+        +String ProviderType
+        +String Endpoint
+        +String DefaultModel
+        +String[] Capabilities
+        +String SecretRef
+        +Map~String,String~ Options
+        +String UpdatedAt
+    }
+
+    class User {
+        +String ID
+        +String WorkspaceID
+        +String GitHubUserID
+        +String GitHubLogin
+        +String DisplayName
+        +String CreatedAt
+        +String UpdatedAt
+    }
+
+    class AuthSession {
+        +String ID
+        +String WorkspaceID
+        +String UserID
+        +Time CreatedAt
+        +Time ExpiresAt
+        +String Status
+    }
+
+    class Document {
+        +String ID
+        +String ProjectID
+        +String Title
+        +String Content
+        +String Format
+        +String SourceType
+        +String SourceRef
+        +String Status
+        +Map~String,String~ Metadata
+        +String CorrelationID
+        +String SchemaVersion
+        +Time CreatedAt
+        +Time UpdatedAt
+    }
+
+    class TaskContract {
+        +String ID
+        +String ProjectID
+        +String ProviderProfileID
+        +String SourceDocument
+        +TaskDisposition Disposition
+        +String Objective
+        +String[] Constraints
+        +String[] AcceptanceCriteria
+        +String[] Validation
+        +TaskContractStatus Status
+        +TaskTerminalOutcome TerminalOutcome
+        +String TerminalReason
+        +Time TerminalAt
+        +Map~String,String~ Metadata
+        +String CorrelationID
+        +Time CreatedAt
+        +Time UpdatedAt
+    }
+
+    class Anomaly {
+        +String ID
+        +String Title
+        +String Description
+        +String SourceType
+        +String SourceRef
+        +String ProviderID
+        +String Model
+        +LoopEnvironment Environment
+        +LoopSkillMount[] Skills
+        +LoopPolicy Policy
+        +Map~String,String~ Metadata
+        +String CorrelationID
+        +String SchemaVersion
+        +Time CreatedAt
+        +Time UpdatedAt
+    }
+
+    class State {
+        +String LoopID
+        +LoopState State
+        +Int Attempt
+        +String Reason
+        +String WorkerJobName
+        +String LockHolder
+        +String CorrelationID
+        +Time UpdatedAt
+    }
+
+    class JournalEntry {
+        +String LoopID
+        +Int64 Sequence
+        +Time Timestamp
+        +String Phase
+        +String Level
+        +String ActorType
+        +String ActorID
+        +String Message
+        +Map~String,String~ Metadata
+        +String CorrelationID
+    }
+
+    class Handoff {
+        +String LoopID
+        +Int64 Sequence
+        +Time Timestamp
+        +String FinalDiffSummary
+        +String ValidationState
+        +String ValidationDetails
+        +String NextSteps
+        +String[] ArtifactRefs
+        +Map~String,String~ Metadata
+        +String CorrelationID
+    }
+
+    class LeaseLock {
+        +String LoopID
+        +String Holder
+        +Int64 LeaseID
+        +Time AcquiredAt
+        +Time HeartbeatAt
+    }
+
+    class AuditRecord {
+        +String EventID
+        +Time Timestamp
+        +String Actor
+        +String Action
+        +String TargetLoopID
+        +Map~String,String~ Metadata
+        +String CorrelationID
+    }
+
+    class GitHubAppInstallation {
+        +String WorkspaceID
+        +String GitHubAppID
+        +String InstallationID
+        +String ConnectedByID
+        +String ConnectedByUser
+        +String ConnectedAt
+        +String Status
+    }
+
+    class GitHubAppInstallationRepository {
+        +String WorkspaceID
+        +String InstallationID
+        +Int64 RepoID
+        +String FullName
+        +String DefaultBranch
+        +Bool Private
+        +Map~String,Bool~ Permissions
+        +Bool Attached
+        +String UpdatedAt
+    }
+
+    class GitHubAppAutomationPolicy {
+        +String WorkspaceID
+        +Bool Enabled
+        +String[] AllowedActors
+        +String[] AllowedTeams
+        +Int CooldownMinutes
+        +Int MaxConcurrent
+    }
+
+    Smithfile ..> Project : merges_into
+    ProviderProfile "1" -- "*" Project : selected_by
+    Project "1" -- "*" ProjectRepoBinding : binds
+    Project "1" -- "*" DispositionProfile : configures
+    Project "1" -- "*" Document : owns
+    Document "1" -- "*" TaskContract : yields
+    TaskContract "1" -- "*" Anomaly : executes_as_loop
+
+    Anomaly "1" -- "1" State : tracks
+    Anomaly "1" -- "*" JournalEntry : logs
+    Anomaly "1" -- "*" Handoff : delivers
+    Anomaly "1" -- "0..1" LeaseLock : locked_by
+    Anomaly "1" -- "*" AuditRecord : audited_via
+
+    User "1" -- "*" AuthSession : authenticates
+    GitHubAppInstallation "1" -- "*" GitHubAppInstallationRepository : catalogs
+    GitHubAppInstallation "1" -- "0..1" GitHubAppAutomationPolicy : governs
+    GitHubAppInstallationRepository "*" -- "0..1" Project : attached_to

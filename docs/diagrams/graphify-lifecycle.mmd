@@ -1,0 +1,43 @@
+sequenceDiagram
+    participant Webhook as Push Webhook
+    participant API as smith-api
+    participant K8s as Kubernetes
+    participant Replica as smith-replica
+    participant Garage as Garage S3
+    participant Agent
+
+    Note over Webhook,API: Background Graph Build (push-triggered)
+    Webhook->>API: push event (refs/heads/{default_branch})
+    API->>API: findProjectByRepo(repo_full_name)
+    alt project found
+        API->>API: createOneLoop(stage=graph_build, idempotency=graph-build:{repo}:{ref})
+        API->>K8s: dispatch loop (state: UNRESOLVED)
+        K8s->>Replica: schedule replica Job
+        Replica->>Replica: buildKnowledgeGraph(workspace)
+        Replica->>Replica: exec graphify {workspace} (5 min timeout)
+        Replica->>Replica: move graphify-out/graph.json to .smith/loop/graph.json
+        Replica->>Garage: store graph.json as loop artifact
+        Replica->>API: finalize state (SYNCED)
+    else no project
+        API->>API: ignore push (no associated project)
+    end
+
+    Note over Replica,Agent: Loop Dispatch (pre-work materialization)
+    K8s->>Replica: schedule implementation loop
+    Replica->>Replica: clone repo
+    Replica->>Garage: fetch cached graph.json (if prior graph_build completed)
+
+    alt cached graph found
+        Replica->>Replica: write .smith/loop/graph.json
+    else no cache
+        Replica->>Replica: check if graphify binary available
+        alt graphify installed
+            Replica->>Replica: run graphify locally (AST extraction)
+            Replica->>Replica: write .smith/loop/graph.json
+        else graphify not installed
+            Replica->>Replica: skip graph (optional, not blocking)
+        end
+    end
+
+    Replica->>Agent: build prompt with GRAPH_PATH=.smith/loop/graph.json
+    Agent->>Agent: read knowledge graph for codebase structure

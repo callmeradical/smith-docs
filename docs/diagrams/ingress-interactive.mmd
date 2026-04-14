@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant client as smith / Operator
+    participant api as smith-api
+    participant etcd as etcd
+
+    client->>api: POST /api/v1/loops (source_type: interactive)
+    api->>api: Validate onboarding readiness and request payload
+    api->>etcd: Create anomaly + state (unresolved)
+    etcd-->>api: OK
+    api-->>client: 201 Created (loop_id, correlation_id)
+
+    Note over client,etcd: smith-core will pick unresolved loops and transition them to running.

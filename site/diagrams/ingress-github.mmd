@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant gh as GitHub
+    participant client as smith / Operator
+    participant api as smith-api
+    participant etcd as etcd
+
+    alt Manual ingest path
+        client->>api: POST /api/v1/ingress/github/issues (issues[])
+        api->>api: Normalize issue payload(s)
+    else Webhook automation path
+        gh->>api: POST /api/v1/webhooks/github/issues
+        api->>api: Verify signature + automation policy
+        api->>api: Reconcile issue event
+    end
+
+    loop For each accepted issue action
+        api->>etcd: Create anomaly + state (unresolved)
+        etcd-->>api: OK
+    end
+
+    api-->>client: 200 OK (decision/result summary)

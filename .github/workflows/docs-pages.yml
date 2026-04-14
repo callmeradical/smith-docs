@@ -1,0 +1,81 @@
+name: docs-pages
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'scripts/docs/**'
+      - 'infra/docker/docs.Dockerfile'
+      - 'zensical.toml'
+      - 'mise.toml'
+      - '.github/workflows/docs-pages.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+      - 'scripts/docs/**'
+      - 'infra/docker/docs.Dockerfile'
+      - 'zensical.toml'
+      - 'mise.toml'
+      - '.github/workflows/docs-pages.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up mise
+        uses: jdx/mise-action@v4
+
+      - name: Set project site_url for this repository
+        run: |
+          SITE_URL="https://callmeradical.github.io/smith-docs/"
+
+          tmpfile="$(mktemp)"
+          awk -v url="$SITE_URL" '
+            /^site_url = / {
+              print "site_url = \"" url "\""
+              next
+            }
+            { print }
+          ' zensical.toml > "$tmpfile"
+          mv "$tmpfile" zensical.toml
+          echo "Resolved site_url=$SITE_URL"
+
+      - name: Build docs
+        run: mise run docs:check
+
+      - name: Upload artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,20 @@
+flowchart TD
+    Start([Loop enters implementation stage])
+    CheckSmithfile{Smithfile guardrails field<br/>non-empty?}
+    MaterializeSmithfile[Materialize to<br/>.smith/loop/project-guardrails.md]
+    CheckFile{GUARDRAILS.md exists<br/>at repo root?}
+    GuardrailsPresent([Guardrails present])
+    Block([Block loop<br/>flatline: guardrails-missing])
+    Deliver[Agent receives constraints<br/>before coding]
+    WriteJournal[Write journal entry:<br/>guardrails-missing error]
+    BuildPrompt[Include in build prompt:<br/>PROJECT_GUARDRAILS_PATH<br/>GUARDRAILS_PATH<br/>GUARDRAILS_REF_PATH]
+
+    Start --> CheckSmithfile
+    CheckSmithfile -->|non-empty| MaterializeSmithfile
+    MaterializeSmithfile --> GuardrailsPresent
+    CheckSmithfile -->|empty| CheckFile
+    CheckFile -->|exists and non-empty| GuardrailsPresent
+    CheckFile -->|not found| WriteJournal
+    WriteJournal --> Block
+    GuardrailsPresent --> BuildPrompt
+    BuildPrompt --> Deliver

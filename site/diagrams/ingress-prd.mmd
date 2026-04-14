@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant client as smith / Operator
+    participant api as smith-api
+    participant docs as Document Store
+    participant etcd as etcd
+
+    client->>api: POST /api/v1/ingress/prd (markdown/json)
+    api->>api: Validate PRD contract and parse stories/tasks
+    api->>docs: Upsert PRD document and metadata
+    docs-->>api: Stored (document_id)
+    loop For each planned task/story
+        api->>etcd: Create anomaly + state (unresolved)
+        etcd-->>api: OK
+    end
+    api-->>client: 200 OK (summary, loops created)

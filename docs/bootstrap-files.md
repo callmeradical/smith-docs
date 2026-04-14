@@ -1,0 +1,159 @@
+# Bootstrap Files Reference
+
+Generated from source inspection on 2026-04-01.
+
+## Bootstrap File Inventory
+
+| Location | Scope | Purpose |
+|---|---|---|
+| `cmd/smith-api/bootstrap_config.go` | `smith-api` | Loads runtime config and environment, initializes stores/clients (projects, users, auth sessions, provider profiles, secrets, GitHub app stores), and provides kube/runtime helpers. |
+| `cmd/smith-api/bootstrap_documents.go` | `smith-api` | Initializes document storage backend (etcd or postgres+garage migrating store) and returns close hook. |
+| `cmd/smith-api/bootstrap_issue_store.go` | `smith-api` | Initializes optional issue store backing for issue-provider workflows. |
+| `cmd/smith-api/bootstrap_server_builder.go` | `smith-api` | Wires dependencies into the API server and constructs service integrations. |
+| `cmd/smith-api/bootstrap_servers.go` | `smith-api` | Registers HTTP routes/middleware and starts the HTTP server. |
+| `cmd/smith-api/bootstrap_identity_store_test.go` | tests | Tests bootstrap identity/store behavior; not part of runtime bootstrap. |
+| `cmd/smith-core/core_bootstrap.go` | `smith-core` | Builds core orchestrator/runtime loops and starts core health/readiness HTTP server. |
+| `cmd/smith-bootstrap/main.go` | `smith-bootstrap` | One-shot bootstrap job entrypoint. Initializes state/doc stores, runs optional idempotent document backfill, and optionally bootstraps issue store (`--with-issue-store-bootstrap`) and auth provider state (`--with-auth-bootstrap`). |
+| `cmd/smith-bootstrap/auth_bootstrap.go` | `smith-bootstrap` | Optional auth bootstrap implementation. Supports idempotent Keycloak realm/client/local-user provisioning and runtime-secret writeback for API OIDC env wiring. |
+
+## Environment Dependency Map
+
+| Location | Direct Env Reads | Notes |
+|---|---|---|
+| `cmd/smith-api/bootstrap_config.go` | Yes (67 vars) | Primary env/config bootstrap entrypoint for `smith-api`. |
+| `cmd/smith-api/bootstrap_documents.go` | No | Consumes `config` resolved by `bootstrap_config.go`. |
+| `cmd/smith-api/bootstrap_issue_store.go` | No | Consumes `config` resolved by `bootstrap_config.go`. |
+| `cmd/smith-api/bootstrap_server_builder.go` | No | Dependency wiring only. |
+| `cmd/smith-api/bootstrap_servers.go` | No | Route/server startup only. |
+| `cmd/smith-api/bootstrap_identity_store_test.go` | No | Test file. |
+| `cmd/smith-core/core_bootstrap.go` | No | Consumes `smith-core` config; no direct env reads in this file. |
+| `cmd/smith-bootstrap/main.go` + `auth_bootstrap.go` | Yes (21 + auth bootstrap vars) | One-shot bootstrap config and runtime options for seeding/backfill plus optional auth-provider provisioning. |
+
+## `smith-api` Env Vars Read in `bootstrap_config.go`
+
+```text
+SMITH_ALLOWED_GITHUB_LOGINS
+SMITH_API_PORT
+SMITH_AUTH_STORE_BACKEND
+SMITH_AUTH_STORE_K8S_KEY
+SMITH_AUTH_STORE_K8S_NAMESPACE
+SMITH_AUTH_STORE_K8S_SECRET
+SMITH_AUTH_STORE_PATH
+SMITH_BACKUP_SERVICE_URL
+SMITH_DAEMON_DEFAULT_POLICY_CONFIGMAP
+SMITH_DAEMON_DEFAULT_POLICY_KEY
+SMITH_DAEMON_RUNTIME_SETTINGS_CONFIGMAP
+SMITH_DAEMON_RUNTIME_SETTINGS_KEY
+SMITH_DAEMON_RUNTIME_SETTINGS_NAMESPACE
+SMITH_DEFAULT_ENV_PRESET
+SMITH_DOCUMENT_STORE_BACKEND
+SMITH_DOCUMENTS_GARAGE_ACCESS_KEY_ID
+SMITH_DOCUMENTS_GARAGE_BUCKET
+SMITH_DOCUMENTS_GARAGE_ENDPOINT
+SMITH_DOCUMENTS_GARAGE_FORCE_PATH_STYLE
+SMITH_DOCUMENTS_GARAGE_REGION
+SMITH_DOCUMENTS_GARAGE_SECRET_ACCESS_KEY
+SMITH_DOCUMENTS_MIGRATION_DUAL_WRITE_ETCD
+SMITH_DOCUMENTS_MIGRATION_MERGE_LIST_FALLBACK
+SMITH_DOCUMENTS_MIGRATION_READ_THROUGH_ON_MISS
+SMITH_DOCUMENTS_POSTGRES_DSN
+SMITH_DOCUMENTS_POSTGRES_MAX_CONNS
+SMITH_DOCUMENTS_WATCH_POLL_INTERVAL
+SMITH_ETCD_DIAL_TIMEOUT
+SMITH_ETCD_ENDPOINTS
+SMITH_GITHUB_APP_CONNECT_STATE_TTL
+SMITH_GITHUB_APP_ID
+SMITH_GITHUB_APP_INSTALL_URL
+SMITH_GITHUB_OAUTH_AUTHORIZE_URL
+SMITH_GITHUB_OAUTH_CLIENT_ID
+SMITH_GITHUB_OAUTH_CLIENT_SECRET
+SMITH_GITHUB_OAUTH_REDIRECT_URL
+SMITH_GITHUB_OAUTH_REMEMBER_ME_TTL
+SMITH_GITHUB_OAUTH_SCOPE
+SMITH_GITHUB_OAUTH_SESSION_TTL
+SMITH_GITHUB_OAUTH_STATE_TTL
+SMITH_GITHUB_OAUTH_TOKEN_URL
+SMITH_GITHUB_OAUTH_USER_URL
+SMITH_GITHUB_WEBHOOK_DELIVERY_TTL
+SMITH_GITHUB_WEBHOOK_SECRET
+SMITH_ISSUE_PROVIDER_FALLBACK_MODE
+SMITH_ISSUE_PROVIDER_GITHUB_BASE_URL
+SMITH_ISSUE_PROVIDER_GITHUB_TIMEOUT
+SMITH_ISSUE_PROVIDER_GITHUB_TOKEN
+SMITH_ISSUE_PROVIDER_SERVICE_MODE
+SMITH_ISSUE_PROVIDER_SHADOW_MODE
+SMITH_ISSUE_STORE_GARAGE_ACCESS_KEY_ID
+SMITH_ISSUE_STORE_GARAGE_BUCKET
+SMITH_ISSUE_STORE_GARAGE_ENDPOINT
+SMITH_ISSUE_STORE_GARAGE_FORCE_PATH_STYLE
+SMITH_ISSUE_STORE_GARAGE_REGION
+SMITH_ISSUE_STORE_GARAGE_SECRET_ACCESS_KEY
+SMITH_ISSUE_STORE_POSTGRES_DSN
+SMITH_ISSUE_STORE_POSTGRES_MAX_CONNS
+SMITH_NAMESPACE
+SMITH_OPERATOR_TOKEN
+SMITH_PROVIDER_CLAUDE_ENABLED
+SMITH_PROVIDER_GEMINI_ENABLED
+SMITH_RUNTIME_CONTAINER_NAME
+SMITH_RUNTIME_NAMESPACE
+SMITH_SKILL_ALLOW_WRITABLE
+SMITH_SKILL_ALLOWED_SOURCES
+```
+
+## `smith-bootstrap` Env Vars Read in `main.go` + `auth_bootstrap.go`
+
+```text
+SMITH_DOCUMENT_STORE_BACKEND
+SMITH_DOCUMENTS_GARAGE_ACCESS_KEY_ID
+SMITH_DOCUMENTS_GARAGE_BUCKET
+SMITH_DOCUMENTS_GARAGE_ENDPOINT
+SMITH_DOCUMENTS_GARAGE_FORCE_PATH_STYLE
+SMITH_DOCUMENTS_GARAGE_REGION
+SMITH_DOCUMENTS_GARAGE_SECRET_ACCESS_KEY
+SMITH_DOCUMENTS_MIGRATION_BACKFILL_ON_STARTUP
+SMITH_DOCUMENTS_POSTGRES_DSN
+SMITH_DOCUMENTS_POSTGRES_MAX_CONNS
+SMITH_DOCUMENTS_WATCH_POLL_INTERVAL
+SMITH_ETCD_DIAL_TIMEOUT
+SMITH_ETCD_ENDPOINTS
+SMITH_ISSUE_STORE_GARAGE_ACCESS_KEY_ID
+SMITH_ISSUE_STORE_GARAGE_BUCKET
+SMITH_ISSUE_STORE_GARAGE_ENDPOINT
+SMITH_ISSUE_STORE_GARAGE_FORCE_PATH_STYLE
+SMITH_ISSUE_STORE_GARAGE_REGION
+SMITH_ISSUE_STORE_GARAGE_SECRET_ACCESS_KEY
+SMITH_ISSUE_STORE_POSTGRES_DSN
+SMITH_ISSUE_STORE_POSTGRES_MAX_CONNS
+SMITH_AUTH_BOOTSTRAP_PROVIDER
+SMITH_AUTH_BOOTSTRAP_K8S_NAMESPACE
+SMITH_AUTH_BOOTSTRAP_RUNTIME_SECRET
+SMITH_AUTH_BOOTSTRAP_RUNTIME_SECRET_CREATE
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_CLIENT_ID
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_CLIENT_SECRET
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_AUTHORIZE_URL
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_TOKEN_URL
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_USER_URL
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_REDIRECT_URL
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_PROVIDER_LABEL
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_USER_ID_CLAIM
+SMITH_AUTH_BOOTSTRAP_SECRET_KEY_OAUTH_LOGIN_CLAIM
+SMITH_AUTH_PROVIDER_LABEL
+SMITH_AUTH_OAUTH_USER_ID_CLAIM
+SMITH_AUTH_OAUTH_LOGIN_CLAIM
+SMITH_GITHUB_OAUTH_REDIRECT_URL
+SMITH_AUTH_KEYCLOAK_BASE_URL
+SMITH_AUTH_KEYCLOAK_ADMIN_REALM
+SMITH_AUTH_KEYCLOAK_ADMIN_USERNAME
+SMITH_AUTH_KEYCLOAK_ADMIN_PASSWORD
+SMITH_AUTH_KEYCLOAK_REALM
+SMITH_AUTH_KEYCLOAK_CLIENT_ID
+SMITH_AUTH_KEYCLOAK_CLIENT_SECRET
+SMITH_AUTH_KEYCLOAK_LOCAL_USERNAME
+SMITH_AUTH_KEYCLOAK_LOCAL_PASSWORD
+SMITH_AUTH_KEYCLOAK_LOCAL_EMAIL
+SMITH_AUTH_KEYCLOAK_LOCAL_DISPLAY_NAME
+SMITH_AUTH_KEYCLOAK_REDIRECT_URIS
+SMITH_AUTH_KEYCLOAK_WEB_ORIGINS
+POD_NAMESPACE
+KUBECONFIG
+```

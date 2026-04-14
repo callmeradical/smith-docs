@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant client as smith / Console
+    participant api as smith-api
+    participant k8s as Kubernetes
+    participant replica as smith-replica
+
+    client->>api: GET /api/v1/loops/{id}/runtime
+    api->>api: Authorize actor/session
+    api->>k8s: Discover runtime pod/container
+    k8s-->>api: Pod runtime details
+    api-->>client: 200 OK (attachable, pod_name, container)
+
+    client->>api: POST /api/v1/loops/{id}/control/attach
+    api->>api: Register actor attachment
+    api-->>client: 200 OK (attached)
+
+    client->>api: POST /api/v1/loops/{id}/control/command
+    api->>k8s: Exec command in runtime container
+    k8s->>replica: Execute command
+    replica-->>k8s: stdout/stderr/exit_code
+    k8s-->>api: Exec response
+    api-->>client: 200 OK (result)
+
+    client->>api: POST /api/v1/loops/{id}/control/detach
+    api-->>client: 200 OK (detached)

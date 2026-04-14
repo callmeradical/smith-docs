@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smith.dev/schemas/issue-provider-contract/v1",
+  "title": "Smith Issue Provider Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "IssueContextReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["external_ref"],
+      "properties": {
+        "external_ref": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "body_markdown": { "type": "string" }
+      }
+    },
+    "IssueEventContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider_event_id", "trigger", "action", "actor", "occurred_at"],
+      "properties": {
+        "provider_event_id": { "type": "string", "minLength": 1 },
+        "trigger": { "type": "string", "minLength": 1 },
+        "action": {
+          "type": "string",
+          "enum": ["review", "request-review", "review-request", "refine", "ready", "run", "plan"]
+        },
+        "actor": { "type": "string", "minLength": 1 },
+        "occurred_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "IssueContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["external_ref", "repository", "number", "title", "body_markdown"],
+      "properties": {
+        "external_ref": { "type": "string", "minLength": 1 },
+        "repository": { "type": "string", "minLength": 1 },
+        "number": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "body_markdown": { "type": "string", "minLength": 1 },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "IssueContextEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "linked_issues": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IssueContextReference" }
+        },
+        "cross_references": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IssueContextReference" }
+        },
+        "raw": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "IssueEffectIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "target"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": ["comment.create", "issue.update_body", "labels.replace", "linked_issue.comment.create"]
+        },
+        "target": { "type": "string", "minLength": 1 },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "ordinal": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "IssueDecisionLoop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created"],
+      "properties": {
+        "created": { "type": "boolean" },
+        "loop_id": { "type": "string", "minLength": 1 },
+        "source_type": { "type": "string", "minLength": 1 }
+      }
+    },
+    "IssueDecisionAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_id"],
+      "properties": {
+        "decision_id": { "type": "string", "minLength": 1 },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "IssueEffectOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["applied", "failed", "skipped"] },
+        "message": { "type": "string" },
+        "provider_ref": { "type": "string" }
+      }
+    },
+    "IssueReconcileRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["idempotency_key", "provider", "workspace_id", "event", "issue"],
+      "properties": {
+        "idempotency_key": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "enum": ["github"] },
+        "workspace_id": { "type": "string", "minLength": 1 },
+        "event": { "$ref": "#/$defs/IssueEventContext" },
+        "issue": { "$ref": "#/$defs/IssueContext" },
+        "context": { "$ref": "#/$defs/IssueContextEnvelope" }
+      }
+    },
+    "IssueReconcileResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "decision", "workflow_action", "audit"],
+      "properties": {
+        "status": { "type": "string", "enum": ["reconciled", "rejected", "ignored", "error"] },
+        "decision": { "type": "string", "enum": ["accepted", "rejected", "ignored", "error"] },
+        "reason": { "type": "string" },
+        "workflow_action": { "type": "string", "minLength": 1 },
+        "lifecycle_state": { "type": "string" },
+        "loop": { "$ref": "#/$defs/IssueDecisionLoop" },
+        "effects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IssueEffectIntent" }
+        },
+        "audit": { "$ref": "#/$defs/IssueDecisionAudit" }
+      }
+    },
+    "IssueEffectsReportRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "decision_id", "issue_ref", "effects", "reported_at"],
+      "properties": {
+        "provider": { "type": "string", "enum": ["github"] },
+        "decision_id": { "type": "string", "minLength": 1 },
+        "issue_ref": { "type": "string", "minLength": 1 },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/IssueEffectOutcome" }
+        },
+        "reported_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "IssueEffectsReportResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["recorded"] }
+      }
+    }
+  }
+}

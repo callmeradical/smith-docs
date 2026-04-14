@@ -1,0 +1,3511 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Smith distributed autonomous orchestration documentation">
+      
+      
+      
+        <link rel="canonical" href="https://callmeradical.github.io/smith/ops/environment-variables/">
+      
+      
+        <link rel="prev" href="../helm-upgrade-rollback-runbook/">
+      
+      
+        <link rel="next" href="../smithfile-operations/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.33">
+    
+    
+      
+        <title>Environment Variables (Important) - Smith Docs</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.53a7feaf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Manrope:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Manrope";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/sidecar-smith.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,a=__md_scope)=>JSON.parse(t.getItem(a.pathname+"."+e)),__md_set=(e,t,a=localStorage,_=__md_scope)=>{try{a.setItem(_.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#environment-variables-important" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Smith Docs" class="md-header__button md-logo" aria-label="Smith Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Smith Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Environment Variables (Important)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/callmeradical/smith" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/smithctl-installation-and-usage/" class="md-tabs__link">
+          
+  
+  Usage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../production-aws-ha/" class="md-tabs__link">
+          
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../security/security-overview/" class="md-tabs__link">
+          
+  
+  Security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/system-overview/" class="md-tabs__link">
+          
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../developer-guide/loop-ingress-and-cli/" class="md-tabs__link">
+          
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/contributing/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Smith Docs" class="md-nav__button md-logo" aria-label="Smith Docs" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    Smith Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/callmeradical/smith" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/project-onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Onboarding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/smithfile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/guardrails-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/platform-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/make-local-quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart (Local)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usage
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/smithctl-installation-and-usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smith CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/prd-authoring-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PRD Authoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/tasks-and-kanban/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks and Kanban
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/graphify-for-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge Graphs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/settings-api-and-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console and Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/feature-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/loop-environment-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/local-dev-make-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Dev Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-aws-ha/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production AWS HA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-integration-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Integration Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment-recommendations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Recommendations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helm-upgrade-rollback-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helm Upgrade and Rollback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment Variables
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shared-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared foundation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#console-runtime-ux-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Console runtime UX flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-api-control-plane-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-api (control plane API)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-poller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment Poller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smithfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smithfile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-core-loop-orchestrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-core (loop orchestrator)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-replica-runtime-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-replica (runtime worker)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-daemon-retention-cleanup-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-daemon (retention cleanup controller)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-bootstrap-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-bootstrap job
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-cli-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith CLI overrides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../smithfile-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graphify-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphify Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comment-poller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comment Poller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup-restore-dr-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup and DR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-centric-workflows-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git-Centric Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-dev-secrets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secrets Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/security-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/threat-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Threat Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/audit-trail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Audit Trail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supply Chain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/compliance-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/smithfile-data-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/graphify-data-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphify Data Flow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/document-storage-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/requirements-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requirements Traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/secret-reference-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secret Reference System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/technology-stack-and-thanks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technology Stack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/loop-ingress-and-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Ingress and CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/api-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/smithfile-spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smithfile Spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/graphify-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graphify Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/supergraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supergraph (Multi-Repo)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/guardrails-smith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/context-engineering-smith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/prompt-build-smith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/agent-provider-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Provider Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/skill-volume-mounts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Volume Mounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guide/test-harness-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adrs/0025-accepted-external-issue-provider-integration-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0025: Issue Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/providers-vs-integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers vs Integrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terms-of-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms of Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#shared-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared foundation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#console-runtime-ux-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Console runtime UX flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-api-control-plane-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-api (control plane API)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-poller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment Poller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smithfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smithfile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-core-loop-orchestrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-core (loop orchestrator)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-replica-runtime-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-replica (runtime worker)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-daemon-retention-cleanup-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-daemon (retention cleanup controller)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-bootstrap-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith-bootstrap job
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#smith-cli-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        smith CLI overrides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Smith Documentation
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../production-aws-ha/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Operations
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="environment-variables-important">Environment Variables (Important)<a class="headerlink" href="#environment-variables-important" title="Permanent link">&para;</a></h1>
+<p>This page documents high-impact environment variables that affect runtime behavior.</p>
+<p>It is intentionally focused on <strong>important</strong> variables (not every internal knob).</p>
+<h2 id="shared-foundation">Shared foundation<a class="headerlink" href="#shared-foundation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Used by</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_ETCD_ENDPOINTS</code></td>
+<td>api, core, daemon, replica</td>
+<td>Comma-separated etcd endpoints for state/audit/journal storage.</td>
+</tr>
+<tr>
+<td><code>SMITH_ETCD_DIAL_TIMEOUT</code></td>
+<td>api, core, daemon</td>
+<td>etcd connection timeout duration (for example <code>5s</code>).</td>
+</tr>
+<tr>
+<td><code>SMITH_NAMESPACE</code></td>
+<td>core, api, daemon</td>
+<td>Kubernetes namespace context fallback for runtime operations.</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_NAMESPACE</code></td>
+<td>api, daemon</td>
+<td>Explicit namespace for runtime Jobs/Pods cleanup and terminal attach operations.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="console-runtime-ux-flags">Console runtime UX flags<a class="headerlink" href="#console-runtime-ux-flags" title="Permanent link">&para;</a></h2>
+<p>These are persisted in ConfigMap <code>smith-&lt;release&gt;-console-config</code> and injected into the console container.</p>
+<blockquote>
+<p><strong>Notice (Gated / Under Development):</strong> Feature-flagged console surfaces listed below are currently treated as under development and most default to disabled unless explicitly enabled.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Helm value</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_API_BASE_URL</code></td>
+<td><code>console.apiBaseUrl</code></td>
+<td><code>/api</code></td>
+<td>Base path for API calls from the console.</td>
+</tr>
+<tr>
+<td><code>SMITH_OPERATOR_PERMISSIONS</code></td>
+<td><code>console.operatorPermissions</code></td>
+<td><code>""</code></td>
+<td>Comma-separated permission set used by runtime capability checks.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_TASKS_ENABLED</code></td>
+<td><code>console.featureFlags.tasks</code></td>
+<td><code>false</code></td>
+<td>Shows/hides Tasks route + nav and enables route access.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_TASKS_KANBAN_ENABLED</code></td>
+<td><code>console.featureFlags.tasksKanban</code></td>
+<td><code>false</code></td>
+<td>Controls Tasks Kanban visibility and defaults to disabled when unset or invalid.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_CAPABILITY_ENABLED</code></td>
+<td><code>console.featureFlags.featureCapability</code></td>
+<td><code>false</code></td>
+<td>Shows/hides Feature Capability route + nav and enables route access.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_INTEGRATIONS_ENABLED</code></td>
+<td><code>console.featureFlags.integrations</code></td>
+<td><code>false</code></td>
+<td>Shows/hides Integrations section in Settings.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_SECRETS_ENABLED</code></td>
+<td><code>console.featureFlags.secrets</code></td>
+<td><code>false</code></td>
+<td>Shows/hides Secrets section in Settings while retaining backend secret-ref support.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_PROVIDER_CLAUDE_ENABLED</code></td>
+<td><code>console.featureFlags.providerClaude</code></td>
+<td><code>true</code></td>
+<td>Shows/hides Claude provider type in console provider configuration surfaces.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_PROVIDER_GEMINI_ENABLED</code></td>
+<td><code>console.featureFlags.providerGemini</code></td>
+<td><code>false</code></td>
+<td>Shows/hides Gemini provider type in console provider configuration surfaces.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_PRD_DIAGNOSTIC_RESOLVE_ENABLED</code></td>
+<td><code>console.featureFlags.prdDiagnosticResolve</code></td>
+<td><code>false</code></td>
+<td>Enables per-diagnostic <code>Resolve</code> action in Documents PRD readiness notifications.</td>
+</tr>
+<tr>
+<td><code>SMITH_FEATURE_CAPABILITY_ACCESS</code></td>
+<td><code>console.featureCapabilityAccess</code></td>
+<td><code>false</code></td>
+<td>Explicit override for Feature Capability access check when feature is enabled.</td>
+</tr>
+<tr>
+<td><code>SMITH_SHOW_COMING_SOON_PROVIDERS</code></td>
+<td><code>console.showComingSoonProviders</code></td>
+<td><code>false</code></td>
+<td>Toggles provider “coming soon” UX hints.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smith-api-control-plane-api">smith-api (control plane API)<a class="headerlink" href="#smith-api-control-plane-api" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_API_PORT</code></td>
+<td><code>8080</code></td>
+<td>HTTP API listen port.</td>
+</tr>
+<tr>
+<td><code>SMITH_OPERATOR_TOKEN</code></td>
+<td>empty</td>
+<td>Bearer token required for protected operator endpoints.</td>
+</tr>
+<tr>
+<td><code>SMITH_DEFAULT_ENV_PRESET</code></td>
+<td>empty</td>
+<td>Default loop environment preset when not explicitly provided.</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_CONTAINER_NAME</code></td>
+<td><code>replica</code></td>
+<td>Container name used for attach/command/detach operations.</td>
+</tr>
+<tr>
+<td><code>SMITH_PROVIDER_CLAUDE_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Enables/disables Claude provider type in API provider catalog and provider validation.</td>
+</tr>
+<tr>
+<td><code>SMITH_PROVIDER_GEMINI_ENABLED</code></td>
+<td><code>false</code></td>
+<td>Enables/disables Gemini provider type in API provider catalog and provider validation.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_STORE_BACKEND</code></td>
+<td><code>file</code></td>
+<td>Settings credential store backend (<code>file</code> or <code>kubernetes</code>) for provider/project credential data.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_STORE_PATH</code></td>
+<td><code>/tmp/smith-auth/tokens.json</code></td>
+<td>File path for credential/settings persistence when backend is file.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_STORE_K8S_NAMESPACE</code></td>
+<td><code>POD_NAMESPACE</code>/<code>default</code></td>
+<td>Namespace for Kubernetes-backed credential/settings store.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_STORE_K8S_SECRET</code></td>
+<td><code>smith-auth-store</code></td>
+<td>Secret name for Kubernetes-backed credential/settings store.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_STORE_K8S_KEY</code></td>
+<td><code>tokens.json</code></td>
+<td>Secret key field used for serialized credential/settings JSON.</td>
+</tr>
+<tr>
+<td><code>SMITH_GITHUB_OAUTH_CLIENT_ID</code></td>
+<td>empty</td>
+<td>OAuth/OIDC client ID used by <code>/v1/auth/*</code> start/callback flows.</td>
+</tr>
+<tr>
+<td><code>SMITH_GITHUB_OAUTH_CLIENT_SECRET</code></td>
+<td>empty</td>
+<td>OAuth/OIDC client secret used for token exchange.</td>
+</tr>
+<tr>
+<td><code>SMITH_GITHUB_OAUTH_AUTHORIZE_URL</code></td>
+<td>empty</td>
+<td>Authorization endpoint for OAuth/OIDC provider (GitHub or Keycloak).</td>
+</tr>
+<tr>
+<td><code>SMITH_GITHUB_OAUTH_TOKEN_URL</code></td>
+<td>empty</td>
+<td>Token endpoint for OAuth/OIDC provider.</td>
+</tr>
+<tr>
+<td><code>SMITH_GITHUB_OAUTH_USER_URL</code></td>
+<td>empty</td>
+<td>Userinfo endpoint for OAuth/OIDC provider.</td>
+</tr>
+<tr>
+<td><code>SMITH_GITHUB_OAUTH_REDIRECT_URL</code></td>
+<td>empty</td>
+<td>Callback URL registered with the OAuth/OIDC provider.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_PROVIDER_LABEL</code></td>
+<td>empty</td>
+<td>Login button/provider label returned by <code>GET /v1/auth/session</code>.</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_OAUTH_USER_ID_CLAIM</code></td>
+<td><code>id</code>/<code>sub</code></td>
+<td>Claim used as stable user ID (<code>sub</code> for OIDC providers).</td>
+</tr>
+<tr>
+<td><code>SMITH_AUTH_OAUTH_LOGIN_CLAIM</code></td>
+<td><code>login</code>/<code>preferred_username</code></td>
+<td>Claim used as login handle in Smith sessions.</td>
+</tr>
+<tr>
+<td><code>SMITH_SKILL_ALLOWED_SOURCES</code></td>
+<td>defaults from policy</td>
+<td>Restricts allowed skill mount source prefixes.</td>
+</tr>
+<tr>
+<td><code>SMITH_SKILL_ALLOW_WRITABLE</code></td>
+<td>policy default</td>
+<td>Enables/disables writable skill mounts.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENT_STORE_BACKEND</code></td>
+<td><code>postgres-garage</code></td>
+<td>Document store backend selector (<code>etcd</code> or <code>postgres-garage</code>).</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_POSTGRES_DSN</code></td>
+<td>empty</td>
+<td>PostgreSQL DSN for document metadata storage (<code>postgres-garage</code> backend).</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_POSTGRES_MAX_CONNS</code></td>
+<td><code>10</code></td>
+<td>Max PostgreSQL pool connections for document metadata store.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_GARAGE_ENDPOINT</code></td>
+<td>empty</td>
+<td>Garage S3-compatible endpoint URL for document content blobs.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_GARAGE_REGION</code></td>
+<td><code>us-east-1</code></td>
+<td>Region value used by S3 client for Garage requests.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_GARAGE_BUCKET</code></td>
+<td>empty</td>
+<td>Bucket name used to store document content blobs.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_GARAGE_ACCESS_KEY_ID</code></td>
+<td>empty</td>
+<td>Access key for Garage S3 API auth.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_GARAGE_SECRET_ACCESS_KEY</code></td>
+<td>empty</td>
+<td>Secret key for Garage S3 API auth.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_GARAGE_FORCE_PATH_STYLE</code></td>
+<td><code>true</code></td>
+<td>Enables path-style S3 requests (recommended for Garage).</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_WATCH_POLL_INTERVAL</code></td>
+<td><code>2s</code></td>
+<td>Poll interval for document stream watchers in <code>postgres-garage</code> mode.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_MIGRATION_BACKFILL_ON_STARTUP</code></td>
+<td><code>true</code></td>
+<td>Runs etcd-to-Postgres/Garage backfill at API startup in <code>postgres-garage</code> mode.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_MIGRATION_READ_THROUGH_ON_MISS</code></td>
+<td><code>true</code></td>
+<td>On read miss in Postgres/Garage, falls back to etcd and backfills migrated copy.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_MIGRATION_MERGE_LIST_FALLBACK</code></td>
+<td><code>true</code></td>
+<td>Merges list responses with etcd during migration window.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCUMENTS_MIGRATION_DUAL_WRITE_ETCD</code></td>
+<td><code>false</code></td>
+<td>Writes document mutations to etcd as fallback shadow writes.</td>
+</tr>
+</tbody>
+</table>
+<p>Helm note: when <code>documentDependencies.postgres.enabled</code> and/or <code>documentDependencies.garage.enabled</code> are set, chart templates can auto-populate DSN/endpoint/region/bucket env values from <code>documentDependencies.*</code> when corresponding <code>api.documents.*</code> values are left empty. Credential values can be sourced from a Kubernetes Secret via <code>documentDependencies.credentials.*</code> and injected with <code>valueFrom.secretKeyRef</code>.</p>
+<h2 id="comment-poller">Comment Poller<a class="headerlink" href="#comment-poller" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_COMMENT_POLL_ENABLED</code></td>
+<td><code>false</code></td>
+<td>Enables background polling of GitHub issue comments for <code>/smith</code> commands. Use for PAT-authenticated installs where webhooks are unavailable.</td>
+</tr>
+<tr>
+<td><code>SMITH_COMMENT_POLL_INTERVAL</code></td>
+<td><code>5m</code></td>
+<td>Interval between comment poll cycles. Accepts Go duration syntax (e.g., <code>30s</code>, <code>2m</code>, <code>10m</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smithfile">Smithfile<a class="headerlink" href="#smithfile" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_SMITHFILE_ENABLED</code></td>
+<td><code>false</code></td>
+<td>Legacy gate flag for Smithfile processing. Being removed -- new deployments should not rely on this flag. Smithfile read/parse/merge runs automatically during loop creation and repo attachment when GitHub client access is available.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smith-core-loop-orchestrator">smith-core (loop orchestrator)<a class="headerlink" href="#smith-core-loop-orchestrator" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_CORE_PORT</code></td>
+<td><code>8083</code></td>
+<td>Core health/metrics server port.</td>
+</tr>
+<tr>
+<td><code>SMITH_CORE_HOLDER_ID</code></td>
+<td>hostname-derived</td>
+<td>Leader/lock holder identity for state transitions.</td>
+</tr>
+<tr>
+<td><code>SMITH_REPLICA_IMAGE</code></td>
+<td><code>ghcr.io/smith/replica:v0.9.0</code></td>
+<td>Runtime replica image used for loop Jobs.</td>
+</tr>
+<tr>
+<td><code>SMITH_REPLICA_IMAGE_PULL_POLICY</code></td>
+<td><code>IfNotPresent</code></td>
+<td>Pull policy for replica image.</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_SECRET_NAME</code></td>
+<td>empty</td>
+<td>Secret name used by core when wiring runtime credentials into replica jobs.</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_CREDENTIALS_KEY</code></td>
+<td><code>runtime_credentials</code></td>
+<td>Secret key field used for runtime credential lookup in replica jobs.</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_CREDENTIALS_CLAUDE_KEY</code></td>
+<td><code>runtime_credentials_claude</code></td>
+<td>Secret key field used for Claude runtime credential lookup in replica jobs (<code>ANTHROPIC_API_KEY</code>).</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_CREDENTIALS</code></td>
+<td>empty</td>
+<td>Legacy inline runtime credential fallback (used only when runtime secret name is unset).</td>
+</tr>
+<tr>
+<td><code>SMITH_RUNTIME_CREDENTIALS_CLAUDE</code></td>
+<td>empty</td>
+<td>Optional inline Claude runtime credential fallback (used only when runtime secret name is unset).</td>
+</tr>
+<tr>
+<td><code>SMITH_GIT_PAT_SECRET_NAME</code></td>
+<td>empty</td>
+<td>Secret name containing git PAT for replica setup.</td>
+</tr>
+<tr>
+<td><code>SMITH_GIT_PAT_SECRET_KEY</code></td>
+<td><code>git_pat</code></td>
+<td>Secret key field for git PAT lookup.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_ENDPOINT</code></td>
+<td>empty</td>
+<td>Garage S3-compatible endpoint for loop artifact persistence metadata wiring.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_REGION</code></td>
+<td><code>us-east-1</code></td>
+<td>Region value used by replica artifact storage client configuration.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_BUCKET</code></td>
+<td>empty</td>
+<td>Dedicated Garage bucket for loop artifacts (separate from document blobs).</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_ACCESS_KEY_ID</code></td>
+<td>empty</td>
+<td>Access key used by replica artifact storage client.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_SECRET_ACCESS_KEY</code></td>
+<td>empty</td>
+<td>Secret key used by replica artifact storage client.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_FORCE_PATH_STYLE</code></td>
+<td><code>true</code></td>
+<td>Enables path-style S3 requests for Garage artifact storage.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_STORAGE_BACKEND</code></td>
+<td><code>auto</code></td>
+<td>Artifact storage driver selection (<code>auto</code>, <code>local</code>, <code>s3</code>).</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_STORAGE_PREFIX</code></td>
+<td><code>smith/loops</code></td>
+<td>Object key prefix for loop artifacts in storage backend.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_LOCAL_DIR</code></td>
+<td><code>/tmp/smith-artifacts</code></td>
+<td>Local artifact root directory when local storage backend is active.</td>
+</tr>
+<tr>
+<td><code>SMITH_DOCKERFILE_BUILD_ENABLED</code></td>
+<td><code>false</code></td>
+<td>Enables dockerfile-based execution image build path.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_POLICY_MAX_ATTEMPTS</code></td>
+<td><code>3</code></td>
+<td>Default max attempts for unresolved/running loops.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_POLICY_BACKOFF_INITIAL</code></td>
+<td><code>5s</code></td>
+<td>Initial retry backoff.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_POLICY_BACKOFF_MAX</code></td>
+<td><code>2m</code></td>
+<td>Maximum retry backoff.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_POLICY_TIMEOUT</code></td>
+<td><code>30m</code></td>
+<td>Loop execution timeout policy.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_POLICY_TERMINATE_ON_ERROR</code></td>
+<td><code>false</code></td>
+<td>Whether errors force terminal transition.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smith-replica-runtime-worker">smith-replica (runtime worker)<a class="headerlink" href="#smith-replica-runtime-worker" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_LOOP_ID</code></td>
+<td><strong>Required</strong> loop identifier for runtime execution context.</td>
+</tr>
+<tr>
+<td><code>SMITH_CORRELATION_ID</code></td>
+<td>Correlates loop execution with ingress/task/audit records.</td>
+</tr>
+<tr>
+<td><code>SMITH_WORKSPACE</code></td>
+<td>Workspace path used for git/bootstrap and agent execution.</td>
+</tr>
+<tr>
+<td><code>SMITH_GIT_REPOSITORY</code> / <code>SMITH_GIT_BRANCH</code> / <code>SMITH_GIT_PAT</code></td>
+<td>Git bootstrap and completion credentials/targets.</td>
+</tr>
+<tr>
+<td><code>SMITH_GIT_USER_NAME</code> / <code>SMITH_GIT_USER_EMAIL</code></td>
+<td>Commit identity for completion protocol (defaults: <code>SMITH</code> / <code>smith@cromleylabs.com</code>).</td>
+</tr>
+<tr>
+<td><code>SMITH_GIT_CREATE_PR</code></td>
+<td>Enables PR creation during completion when branch changes exist.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_STORAGE_BACKEND</code></td>
+<td>Artifact storage backend (<code>auto</code>, <code>local</code>, <code>s3</code>); defaults to local unless Garage endpoint+bucket are provided.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_STORAGE_PREFIX</code></td>
+<td>Key prefix used for loop artifacts uploaded to configured storage backend.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_LOCAL_DIR</code></td>
+<td>Local artifact root directory when storage backend resolves to local.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_ENDPOINT</code> / <code>SMITH_ARTIFACTS_GARAGE_REGION</code> / <code>SMITH_ARTIFACTS_GARAGE_BUCKET</code></td>
+<td>Optional Garage endpoint/region/bucket used for loop artifact persistence.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_ACCESS_KEY_ID</code> / <code>SMITH_ARTIFACTS_GARAGE_SECRET_ACCESS_KEY</code></td>
+<td>Optional credentials for artifact Garage writes.</td>
+</tr>
+<tr>
+<td><code>SMITH_ARTIFACTS_GARAGE_FORCE_PATH_STYLE</code></td>
+<td>Enables path-style S3 requests for Garage artifact persistence.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_PROVIDER</code> / <code>SMITH_LOOP_MODEL</code></td>
+<td>Selected provider/model invocation parameters.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_INVOCATION_METHOD</code></td>
+<td>Provider invocation method for loop execution (<code>sdk</code>, <code>cli</code>, etc.).</td>
+</tr>
+<tr>
+<td><code>SMITH_ISSUE_WORKFLOW_ENABLED</code></td>
+<td>Enables issue workflow path for issue/PRD ingress execution.</td>
+</tr>
+<tr>
+<td><code>SMITH_ISSUE_PRD_INTERACTIVE</code></td>
+<td>Enables/disables interactive PRD gate behavior.</td>
+</tr>
+<tr>
+<td><code>SMITH_ISSUE_BUILD_TESTS_FIRST</code></td>
+<td>Enforces tests-only first build iteration before stories can be marked <code>done</code>.</td>
+</tr>
+<tr>
+<td><code>SMITH_ISSUE_BUILD_REQUIRE_TDD_SKILL</code></td>
+<td>Requires <code>tdd</code> skill mount for PRD story build workflows.</td>
+</tr>
+<tr>
+<td><code>SMITH_LOOP_MAX_ITERATIONS</code> / <code>SMITH_LOOP_ITERATION_WAIT</code></td>
+<td>Iteration controls for loop execution cadence.</td>
+</tr>
+<tr>
+<td><code>SMITH_SKILL_MOUNTS</code> / <code>SMITH_SKILL_MOUNT_PATHS</code></td>
+<td>Resolved skill names and mount paths injected by core for runtime policy/commit exclusions.</td>
+</tr>
+<tr>
+<td><code>SMITH_AGENT_CLI_CMD</code></td>
+<td>Global override for runtime agent command.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smith-daemon-retention-cleanup-controller">smith-daemon (retention cleanup controller)<a class="headerlink" href="#smith-daemon-retention-cleanup-controller" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SMITH_DAEMON_PORT</code></td>
+<td><code>8082</code></td>
+<td>Daemon health/readiness server port.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_CLEANUP_INTERVAL</code></td>
+<td><code>10m</code></td>
+<td>Interval between retention cleanup passes.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_CLEANUP_TIMEOUT</code></td>
+<td><code>30s</code></td>
+<td>Timeout per cleanup pass.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_CLEANUP_MAX_DELETES</code></td>
+<td><code>200</code></td>
+<td>Max loop deletions per pass.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_CLEANUP_DRY_RUN</code></td>
+<td><code>false</code></td>
+<td>Logs candidates without deleting records.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_CLEANUP_ACTOR</code></td>
+<td><code>smith-daemon</code></td>
+<td>Actor recorded in audit events for retention deletions.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_POLICY_PATH</code></td>
+<td>empty</td>
+<td>Path to YAML policy file (ConfigMap mount) for retention override.</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_RETENTION_FLATLINE</code></td>
+<td><code>48h</code></td>
+<td>Retention for flatlined loops (used if policy file is absent).</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_RETENTION_CANCELLED</code></td>
+<td><code>48h</code></td>
+<td>Retention for cancelled loops (used if policy file is absent).</td>
+</tr>
+<tr>
+<td><code>SMITH_DAEMON_RETENTION_SYNCED</code></td>
+<td><code>0s</code></td>
+<td>Retention for synced loops (used if policy file is absent).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smith-bootstrap-job">smith-bootstrap job<a class="headerlink" href="#smith-bootstrap-job" title="Permanent link">&para;</a></h2>
+<p><code>smith-bootstrap</code> is a one-shot bootstrap binary (run as a Helm hook job by default) with optional flags:</p>
+<ul>
+<li><code>--with-issue-store-bootstrap</code></li>
+<li><code>--with-auth-bootstrap</code></li>
+</ul>
+<p>Important auth-bootstrap environment variables:</p>
+<ul>
+<li><code>SMITH_AUTH_BOOTSTRAP_PROVIDER</code> (<code>keycloak</code> or <code>none</code>)</li>
+<li><code>SMITH_AUTH_BOOTSTRAP_K8S_NAMESPACE</code></li>
+<li><code>SMITH_AUTH_BOOTSTRAP_RUNTIME_SECRET</code></li>
+<li><code>SMITH_AUTH_BOOTSTRAP_RUNTIME_SECRET_CREATE</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_BASE_URL</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_ADMIN_USERNAME</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_ADMIN_PASSWORD</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_REALM</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_CLIENT_ID</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_CLIENT_SECRET</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_LOCAL_USERNAME</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_LOCAL_PASSWORD</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_REDIRECT_URIS</code></li>
+<li><code>SMITH_AUTH_KEYCLOAK_WEB_ORIGINS</code></li>
+</ul>
+<p>Reference inventory and full env map:</p>
+<ul>
+<li><code>docs/bootstrap-files.md</code></li>
+</ul>
+<h2 id="smith-cli-overrides">smith CLI overrides<a class="headerlink" href="#smith-cli-overrides" title="Permanent link">&para;</a></h2>
+<p><code>smith</code> CLI runtime overrides:</p>
+<ul>
+<li><code>SMITH_API_URL</code> (server root)</li>
+<li><code>SMITH_OPERATOR_TOKEN</code> (bearer token)</li>
+<li><code>SMITH_CONTEXT</code> (context selection)</li>
+<li><code>SMITH_OUTPUT</code> (<code>text|json|yaml|table</code>)</li>
+<li><code>SMITH_FEATURE_API</code> (<code>true|false</code>)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../helm-upgrade-rollback-runbook/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Helm Upgrade and Rollback">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Helm Upgrade and Rollback
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../smithfile-operations/" class="md-footer__link md-footer__link--next" aria-label="Next: Smithfile Operations">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Smithfile Operations
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.code.select","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight"],"search":"../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.63456bd9.min.js"></script>
+      
+        <script src="../../javascripts/sidecar-smith.js"></script>
+      
+    
+  </body>
+</html>

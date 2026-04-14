@@ -1,0 +1,45 @@
+sequenceDiagram
+    participant client as smith / Console
+    participant api as smith-api
+    participant core as smith-core
+    participant etcd as etcd
+    participant k8s as Kubernetes
+    participant replica as smith-replica
+    participant daemon as smith-daemon
+
+    Note over client,api: Loop creation
+    client->>api: POST /api/v1/loops
+    api->>etcd: Persist anomaly + state (unresolved)
+    etcd-->>api: OK
+    api-->>client: 201 Created (loop_id)
+
+    Note over core,etcd: Orchestration
+    core->>etcd: Watch unresolved loops
+    etcd-->>core: Loop event
+    core->>etcd: Acquire per-loop lock
+    etcd-->>core: Lock acquired
+    core->>etcd: Transition state unresolved -> running
+    core->>k8s: Create replica Job
+
+    Note over replica,etcd: Execution
+    k8s->>replica: Start pod
+    replica->>etcd: Append journal entries
+    replica->>etcd: Write handoff payload
+    alt Success
+        replica->>etcd: Transition state -> synced
+    else Retry exhausted or failure
+        replica->>etcd: Transition state -> flatline
+    else Operator cancellation
+        replica->>etcd: Transition state -> cancelled
+    end
+    core->>etcd: Release loop lock
+
+    Note over client,api: Runtime operations
+    client->>api: GET /api/v1/loops/{id}
+    api->>etcd: Read anomaly/state/journal
+    etcd-->>api: Loop snapshot
+    api-->>client: 200 OK
+
+    Note over daemon,etcd: Retention cleanup
+    daemon->>etcd: Scan terminal loops by policy
+    daemon->>etcd: Delete expired loop records

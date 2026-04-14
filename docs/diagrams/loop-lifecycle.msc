@@ -1,0 +1,42 @@
+msc {
+  hscale = "1.5";
+
+  client [label="smith / Console"],
+  api [label="smith-api"],
+  core [label="smith-core"],
+  etcd [label="etcd"],
+  k8s [label="Kubernetes"],
+  replica [label="smith-replica"],
+  daemon [label="smith-daemon"];
+
+  client -> api [label="POST /api/v1/loops"];
+  api -> etcd [label="Create anomaly + state (unresolved)"];
+  api <- etcd [label="OK"];
+  client <- api [label="201 Created (loop_id)"];
+
+  --- [label="Orchestration"];
+
+  core -> etcd [label="Watch unresolved loops"];
+  core <- etcd [label="Loop event"];
+  core -> etcd [label="Acquire per-loop lock"];
+  core <- etcd [label="Lock acquired"];
+  core -> etcd [label="State: unresolved -> running"];
+  core -> k8s [label="Create replica Job"];
+  k8s -> replica [label="Spawn Pod"];
+
+  --- [label="Execution"];
+
+  replica -> etcd [label="Append journal"];
+  replica -> etcd [label="Write handoff"];
+  replica -> etcd [label="State -> synced|flatline|cancelled"];
+  core -> etcd [label="Release lock"];
+
+  --- [label="Read + Cleanup"];
+
+  client -> api [label="GET /api/v1/loops/{id}"];
+  api -> etcd [label="Fetch loop snapshot"];
+  api <- etcd [label="state + journal + handoff"];
+  client <- api [label="200 OK"];
+
+  daemon -> etcd [label="Cleanup terminal loops by retention policy"];
+}
